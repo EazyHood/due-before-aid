@@ -4,7 +4,7 @@
 
 On August 25 you have $980. The deposit takes $300. By September 1 you owe $900 in rent. The books cost another $80 two days later. Groceries take $140 on September 12. The $1,400 university refund might reach your bank on August 31, or as late as September 8.
 
-[Try the calendar](https://eazyhood.github.io/due-before-aid/) · [Usar en español](https://eazyhood.github.io/due-before-aid/?lang=es) · [Offline kit](https://github.com/EazyHood/due-before-aid/releases/download/v1.0.0/due-before-aid-kit.zip) · [Guía en español](guide/guia.md)
+[Try the calendar](https://eazyhood.github.io/due-before-aid/) · [Usar en español](https://eazyhood.github.io/due-before-aid/?lang=es) · [Offline kit](https://github.com/EazyHood/due-before-aid/releases/download/v1.0.1/due-before-aid-kit.zip) · [Guía en español](guide/guia.md)
 
 ![Move-in week in the browser, with the latest arrival selected](guide/calendar.jpg)
 

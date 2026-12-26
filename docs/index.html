@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-ZYXZVAiPkkbAsz80kNHaexFhJYkz16KJiRZk04gOaoY='; style-src 'sha256-gwesn40kf2TsnTvHJLP/7IsSipLy4dKEiBTHUolvNa4='; connect-src https://plan.gradbuddy.io/v1/plan; img-src data:; font-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-aDdSpWUa3r3hgksk8tWoh/ZifI47b4rQ4v6Zv5mvcQw='; style-src 'sha256-5+vpIpsEZwsDhwDmnZkTuNMKXAa3ATvOYAhf1C5U7Iw='; connect-src https://plan.gradbuddy.io/v1/plan; img-src data:; font-src data:">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf8f1">
 <meta name="referrer" content="no-referrer">
@@ -113,7 +113,7 @@ nav .current::after{content:'';position:absolute;left:1px;right:1px;bottom:1px;h
 .slider-date label,.caps{color:var(--mute);font-size:.85rem}
 #pick{font:705 1.34rem/1.2 var(--face);color:var(--blue);letter-spacing:-.014em;font-variant-numeric:tabular-nums}
 .runway{display:flex;flex:1;min-width:0;gap:13px;align-items:center;padding-top:1px}
-.r-track{min-width:0;flex:1;position:relative;padding:0 4px 9px}
+.r-track{min-width:0;flex:1;position:relative;padding:0 4px;border-radius:8px}
 input[type=range]{margin:0;width:100%;background:transparent;display:block;appearance:none;height:32px;touch-action:pan-y}
 input[type=range]::-webkit-slider-runnable-track{height:6px;background:linear-gradient(to right,var(--blue) var(--progress),#d3d6e0 var(--progress));border-radius:10px}
 input[type=range]::-webkit-slider-thumb{appearance:none;height:23px;width:23px;border-radius:50%;background:#fff;border:6px solid var(--blue);margin-top:-8.5px;box-shadow:0 2px 4px #19236b30;transition:box-shadow 180ms}
@@ -121,7 +121,15 @@ input[type=range]::-moz-range-track{height:6px;border-radius:10px;background:#d3
 input[type=range]::-moz-range-progress{height:6px;border-radius:10px;background:var(--blue)}
 input[type=range]::-moz-range-thumb{height:12px;width:12px;border:6px solid var(--blue);border-radius:50%;background:white}
 input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 6px #293de31f}
-.caps{position:absolute;bottom:-5px;left:4px;right:4px;font-size:.77rem;display:flex;justify-content:space-between;pointer-events:none}
+.caps{font-size:.77rem;line-height:1.2;display:flex;justify-content:space-between;gap:5px;pointer-events:none}
+.caps span:last-child{text-align:right}
+/* Keep the keyboard ring clear of both dates, including cross-year labels.
+   Older engines receive the same enclosing outline on pointer focus. */
+.r-track:focus-within{outline:3px solid #184fe8;outline-offset:1px}
+.r-track:focus-within input:focus-visible{outline:none}
+@supports selector(:has(*)){
+ .r-track:focus-within:not(:has(input:focus-visible)){outline:none}
+}
 .nudge{border:1px solid #dbdcd9;width:34px;height:34px;background:#fff}
 .nudge[aria-disabled=true]{background:#f3f2ea;border-color:#e8e6de;color:#797e88}
 .nudge .ic{width:16px;height:16px}
@@ -975,7 +983,7 @@ Thank you.`}if(l){let y=a?" de «"+s.name+"»":"",$=o?"¿Sería posible pagar "+
     <h3>${t("Use your own school’s terms","Consulta las condiciones de tu institución")}</h3>
     <p>${t("Examples are fictional. This planning tool cannot determine eligibility, promise funds, approve payment changes or provide individualized financial or legal advice. These university pages explain why dates and conditions matter.","Los ejemplos son ficticios. Esta herramienta no determina elegibilidad, garantiza fondos, aprueba aplazamientos ni brinda asesoría financiera o jurídica individual. Estas guías universitarias explican por qué importan fechas y condiciones.")}</p>
     <ul class="sources">${wn.map(([a,n])=>`<li>${ue(a,n)}</li>`).join("")}</ul>
-    <p>${ue(t("Open source & credits","Código abierto y créditos"),Ba)} · v1.0.0</p>
+    <p>${ue(t("Open source & credits","Código abierto y créditos"),Ba)} · v1.0.1</p>
     <p class="tinyhelp">${t("Built with AI assistance. Original Blender scene, Bricolage Grotesque, IBM Plex Mono and Public Sans.","Creado con asistencia de IA. Escena original de Blender, Bricolage Grotesque, IBM Plex Mono y Public Sans.")}</p>`}function za(e){let{u:t}=e,{t:a,lang:n}=t,s=[a("See why rent alone understates the gap.","El alquiler por sí solo subestima el faltante."),a("Two bills need different agreements.","Dos pagos necesitan acuerdos distintos."),a("A new date cannot change the total.","Cambiar una fecha no cambia el total."),a("Check what happens if aid arrives earlier.","Comprueba qué pasa si la ayuda llega antes."),a("Protect cash when a deadline is tight.","Conserva una reserva con poco margen."),a("A positive closing balance can hide a missed bill.","Un cierre positivo puede ocultar un pago sin cubrir."),a("Turn a GradBuddy estimate into a timing exercise.","Usa una estimación de GradBuddy para practicar con fechas.")];return`<p>${a("Every example is fictional. Switch cases or edit one to test your own limits.","Todos los casos son ficticios. Cambia de ejemplo o edita uno para ensayar límites distintos.")}</p>
     <div class="choices">${xt.map((o,r)=>`<button type="button" data-do="${o==="campus"?"college":"use-"+o}"><div><b>${g(ae(o,n,ie).name)}</b><small>${s[r]}</small></div>${P(o===e.exampleId?"check":"right")}</button>`).join("")}</div>`}function Ga(e,t=!1){let{u:a}=e,{t:n}=a;return`<div class="filelist">
     ${t?S("new",n("New plan","Nuevo plan"),"link","plus")+S("college",n("College costs","Costos de estudiar"),"link","school")+S("method",n("How it works","Cómo funciona"),"link","info"):""}
