@@ -1,0 +1,73 @@
+{
+  "format": "due-before-aid/lesson-1",
+  "example": "campus",
+  "case": {
+    "date": "2026-12-26",
+    "version": "2026.11.09",
+    "tuition": 1897500,
+    "housing": 1728400,
+    "other": 369300,
+    "grants": 2628000,
+    "contribution": 250000
+  },
+  "plan": {
+    "format": "due-before-aid/1",
+    "name": "Annual aid exercise",
+    "currency": "USD",
+    "start": "2027-08-25",
+    "opening": 98000,
+    "reserve": 0,
+    "refund": {
+      "amount": 365250,
+      "early": "2027-08-31",
+      "late": "2027-09-08"
+    },
+    "items": [
+      {
+        "id": "r1",
+        "kind": "bill",
+        "name": "Security deposit",
+        "date": "2027-08-28",
+        "amount": 30000,
+        "days": 0,
+        "minimum": 0
+      },
+      {
+        "id": "r2",
+        "kind": "bill",
+        "name": "September rent",
+        "date": "2027-09-01",
+        "amount": 90000,
+        "days": 10,
+        "minimum": 45000
+      },
+      {
+        "id": "r3",
+        "kind": "bill",
+        "name": "Course books",
+        "date": "2027-09-03",
+        "amount": 8000,
+        "days": 0,
+        "minimum": 0
+      },
+      {
+        "id": "r4",
+        "kind": "bill",
+        "name": "Groceries",
+        "date": "2027-09-12",
+        "amount": 14000,
+        "days": 0,
+        "minimum": 0
+      },
+      {
+        "id": "r5",
+        "kind": "bill",
+        "name": "October rent",
+        "date": "2027-10-01",
+        "amount": 90000,
+        "days": 0,
+        "minimum": 0
+      }
+    ]
+  }
+}

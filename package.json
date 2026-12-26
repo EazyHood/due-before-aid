@@ -1,0 +1,24 @@
+{
+  "name": "due-before-aid",
+  "version": "1.0.0",
+  "description": "A date-by-date move-in planner for students waiting for an aid refund.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node tools/build.mjs",
+    "compare": "node tools/compare.mjs",
+    "verify": "npm test && npm run build && node tools/audit.mjs"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "6.0.0",
+    "@fontsource-variable/public-sans": "6.0.0",
+    "@fontsource/ibm-plex-mono": "6.0.0",
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "format": "due-before-aid/lesson-1",
+  "example": "keys",
+  "case": null,
+  "plan": {
+    "format": "due-before-aid/1",
+    "name": "Semana de mudanza",
+    "currency": "USD",
+    "start": "2027-08-25",
+    "opening": 98000,
+    "reserve": 0,
+    "refund": {
+      "amount": 140000,
+      "early": "2027-08-31",
+      "late": "2027-09-08"
+    },
+    "items": [
+      {
+        "id": "r1",
+        "kind": "bill",
+        "name": "Depósito de garantía",
+        "date": "2027-08-28",
+        "amount": 30000,
+        "days": 0,
+        "minimum": 0
+      },
+      {
+        "id": "r2",
+        "kind": "bill",
+        "name": "Alquiler de septiembre",
+        "date": "2027-09-01",
+        "amount": 90000,
+        "days": 10,
+        "minimum": 45000
+      },
+      {
+        "id": "r3",
+        "kind": "bill",
+        "name": "Libros del curso",
+        "date": "2027-09-03",
+        "amount": 8000,
+        "days": 0,
+        "minimum": 0
+      },
+      {
+        "id": "r4",
+        "kind": "bill",
+        "name": "Mercado",
+        "date": "2027-09-12",
+        "amount": 14000,
+        "days": 0,
+        "minimum": 0
+      }
+    ]
+  }
+}

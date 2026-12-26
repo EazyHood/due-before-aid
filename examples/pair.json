@@ -1,0 +1,65 @@
+{
+  "format": "due-before-aid/lesson-1",
+  "example": "pair",
+  "case": null,
+  "plan": {
+    "format": "due-before-aid/1",
+    "name": "Two due dates",
+    "currency": "USD",
+    "start": "2027-08-25",
+    "opening": 72000,
+    "reserve": 0,
+    "refund": {
+      "amount": 96000,
+      "early": "2027-09-03",
+      "late": "2027-09-08"
+    },
+    "items": [
+      {
+        "id": "r1",
+        "kind": "bill",
+        "name": "Moving van",
+        "date": "2027-08-29",
+        "amount": 20000,
+        "days": 0,
+        "minimum": 0
+      },
+      {
+        "id": "r2",
+        "kind": "bill",
+        "name": "September rent",
+        "date": "2027-09-01",
+        "amount": 75000,
+        "days": 10,
+        "minimum": 44000
+      },
+      {
+        "id": "r3",
+        "kind": "income",
+        "name": "Paycheck",
+        "date": "2027-09-02",
+        "amount": 15000,
+        "days": 0,
+        "minimum": 0
+      },
+      {
+        "id": "r4",
+        "kind": "bill",
+        "name": "Lab access",
+        "date": "2027-09-04",
+        "amount": 40000,
+        "days": 10,
+        "minimum": 16000
+      },
+      {
+        "id": "r5",
+        "kind": "bill",
+        "name": "Groceries",
+        "date": "2027-09-10",
+        "amount": 11200,
+        "days": 0,
+        "minimum": 0
+      }
+    ]
+  }
+}
