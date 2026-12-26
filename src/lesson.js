@@ -123,7 +123,7 @@ export function about(s){
     <p>${t('Examples are fictional. This planning tool cannot determine eligibility, promise funds, approve payment changes or provide individualized financial or legal advice. These university pages explain why dates and conditions matter.',
       'Los ejemplos son ficticios. Esta herramienta no determina elegibilidad, garantiza fondos, aprueba aplazamientos ni brinda asesoría financiera o jurídica individual. Estas guías universitarias explican por qué importan fechas y condiciones.')}</p>
     <ul class="sources">${sources.map(([name,url])=>`<li>${link(name,url)}</li>`).join('')}</ul>
-    <p>${link(t('Open source & credits','Código abierto y créditos'),code)} · v1.0.1</p>
+    <p>${link(t('Open source & credits','Código abierto y créditos'),code)} · v1.0.2</p>
     <p class="tinyhelp">${t('Built with AI assistance. Original Blender scene, Bricolage Grotesque, IBM Plex Mono and Public Sans.','Creado con asistencia de IA. Escena original de Blender, Bricolage Grotesque, IBM Plex Mono y Public Sans.')}</p>`
 }
 

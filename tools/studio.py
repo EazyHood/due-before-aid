@@ -367,21 +367,34 @@ for i,p in enumerate(vine[2:]):
 
 
 # Front-door key and tag.
-keys=group('Front door',(.314,-1.604,.075),(0,0,15),home)
+# A vertical ring threads two through-holes. The ends of the key and
+# tag rest on the floor with their heads tilted up on the ring.
+assembly=group('Key and fob',(.314,-1.604,0),(0,0,15),home)
+keys=group('Front door',(0,0,.196),(0,7,0),assembly)
 bowPath=[(.112,-.069),(.227,-.069),(.246,-.05),(.25,-.034),(.25,.035),(.246,.05),(.227,.069),(.112,.069),(.095,.05),(.095,-.05),(.112,-.069)]
-revolve('Bow',bowPath,brass,keys)
+revolve('Bow',bowPath,brass,keys,164)
 flat('Key blade',[(.184,-.109),(.26,-.148),(.343,-.148),(.369,-.096),(.44,-.093),(.492,-.027),(.567,-.107),(.644,-.11),(.709,-.043),(.758,-.11),(.852,-.11),(.911,-.027),(.973,-.098),(1.095,.019),(1.013,.11),(.37,.11),(.334,.155),(.266,.155),(.184,.117)],(0,0,0),.123,brass,keys,b=.013)
 tube('Ridge',(.297,.062,.047),(1.01,.062,.047),.027,brass,keys,b=.013)
 wire('Ward',[(.32,.006,.064),(.908,.006,.064),(.976,.066,.064)],.011,wood,keys)
-ring('Split ring',(-.269,0,.075),.254,.024,nickel,keys,(0,11,0))
-tag=group('Tag',(-.892,-.055,-.007),(0,0,5),keys)
-tagshape=[(-.65,0),(-.301,-.278),(.297,-.278),(.62,0),(.297,.278),(-.301,.278)]
-flat('Fob',tagshape,(0,0,0),.121,china,tag,b=.038)
+
+tag=group('Tag',(-.918,0,.144),(0,-7,0),assembly)
+tagshape=[(-.65,0),(-.301,-.278),(.297,-.278),(.647,0),(.297,.278),(-.301,.278)]
+pendant=flat('Fob',tagshape,(0,0,0),.121,china,tag,b=.033)
 wire('Beaded edge',[(x*.91,y*.86,.058) for x,y in tagshape],.012,sky,tag,True)
-ring('Eyelet',(.434,0,.061),.056,.017,nickel,tag)
-tube('Eye',(.434,0,.061),(.434,0,.063),.047,ink,tag,b=.001)
+
+punch=tube('Punch',(.435,0,-.12),(.435,0,.12),.078,metal,tag,b=0,steps=84)
+punch.hide_render=True
+punch.display_type='WIRE'
+mod=pendant.modifiers.new('Punch through fob','BOOLEAN')
+mod.operation='DIFFERENCE'
+mod.object=punch
+mod.solver='EXACT'
+ring('Grommet',(.435,0,.059),.083,.0125,nickel,tag)
+ring('Grommet edge',(.435,0,-.059),.083,.0125,nickel,tag)
 wire('White gable',[(-.201,.018,.062),(0,.164,.062),(.201,.018,.062)],.029,light,tag)
+for x in (-.201,.201): ball('Painted cap',(x,.018,.062),(.029,.029,.029),light,tag)
 flat('House',[(-.156,-.15),(-.038,-.15),(-.038,-.045),(.038,-.045),(.038,-.15),(.156,-.15),(.156,-.016),(0,.10),(-.156,-.016)],(0,0,.063),.009,light,tag,b=.003)
+ring('Ring',(-.247,0,.253),.235,.017,nickel,assembly,(90,0,0))
 
 floor=box('Shadow plane',(0,0,-.013),(36,36,.024),material('Floor','fff5e3',.84),.002)
 floor.is_shadow_catcher=True

@@ -1,6 +1,6 @@
 {
   "name": "due-before-aid",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A date-by-date move-in planner for students waiting for an aid refund.",
   "private": true,
   "license": "MIT",
