@@ -28,7 +28,7 @@ const result=await build({
   target:['chrome112','safari16.4','firefox115'],minify:true,legalComments:'none',charset:'utf8'
 })
 const script=result.outputFiles[0].text.trimEnd().replace(/<\/script/gi,'<\\/script')
-const css=(sheets.join('\n')+'\n'+(await read('src/style.css')).replaceAll('@PROP@','data:image/webp;base64,'+await bytes('src/box.webp'))).replaceAll('\r\n','\n').trimEnd()
+const css=(sheets.join('\n')+'\n'+(await read('src/style.css')).replaceAll('@PROP@','data:image/webp;base64,'+await bytes('src/box.webp'))+'\n'+await read('src/offer.css')).replaceAll('\r\n','\n').trimEnd()
 const policy=[
   "default-src 'none'","base-uri 'none'","object-src 'none'","form-action 'none'",
   'script-src '+token(script),'style-src '+token(css),

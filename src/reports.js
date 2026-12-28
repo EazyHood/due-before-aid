@@ -1,5 +1,5 @@
 import {moneyText,stamp,day} from './model.js'
-import {eventTitle} from './lang.js'
+import {eventTitle,reserveGap} from './lang.js'
 import {remainder} from './split.js'
 
 // The draft is a planning aid for review. It contains no personal name, balance,
@@ -77,7 +77,10 @@ export function clearBy(u,f) {
 
 export function firstGap(u,f) {
   const {t,money,fmt}=u
-  if(f.startingGap)return t('You start ','Empiezas ')+money(f.startingGap)+t(' below the reserve.',' por debajo de la reserva.')
+  if(f.gap&&f.p.reserve){
+    const when=fmt(f.days[Math.max(0,f.deep)].date,true)
+    return t('Largest gap to reserve on ','Mayor faltante para la reserva el ')+when+'. '+reserveGap(u,f.gap,f.p.reserve)
+  }
   if(!f.gap)return f.rows.length?t('Every listed payment clears with the reserve intact.','Todos los pagos dejan la reserva intacta.'):
     t('Add your first bill or paycheck to test your dates.','Agrega tu primer gasto o ingreso para probar las fechas.')
   const first=f.days[f.first],deep=f.days[f.deep]

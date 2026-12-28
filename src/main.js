@@ -15,6 +15,7 @@ import {attempt,replyData,tryPreset} from './reply.js'
 import {solutionPanel,dayPanel,dayViews,replyPanel,replyResult,letterPanel} from './answers.js'
 import {files,about,method,costs,exampleList} from './lesson.js'
 import {printView} from './print.js'
+import {offers} from './quote.js'
 
 const get=id=>document.getElementById(id)
 const q=(sel,root=document)=>root.querySelector(sel)
@@ -27,6 +28,7 @@ const s={
   lang,p:example('keys',lang),exampleId:'keys',dirty:false,campusQuote:null,
   previous:null,quote:snapshot,quoteStatus:'',choice:0,preview:null
 }
+const offer=offers(s,show,printNow)
 function stateCopy(){
   const {p,exampleId,campusQuote,dirty}=s
   return {p,exampleId,campusQuote,dirty,arrival:s.f.arrival}
@@ -85,7 +87,7 @@ function positionSlider(){
   const v=day(s.f.arrival)-day(s.p.refund.early),last=Number(el.max)
   el.value=String(v)
   el.style.setProperty('--progress',(100*v/last)+'%')
-  const desc=s.u.fmt(s.f.arrival,true)+', '+(s.f.gap?t('short by ','faltan ')+s.u.money(s.f.gap):t('no gap','sin faltante'))
+  const desc=s.u.fmt(s.f.arrival,true)+', '+(s.f.gap?t('short by ','faltan ')+s.u.money(s.f.gap)+(s.p.reserve?t(' to protect the reserve',' para la reserva'):''):t('no gap','sin faltante'))
   el.setAttribute('aria-valuetext',desc)
   get('pick').textContent=s.u.fmt(s.f.arrival,true)
   action('earlier').setAttribute('aria-disabled',String(v===0))
@@ -190,6 +192,7 @@ function replacePlan(next,undoable=true,target='main'){
   if(panel.open)dismiss(true)
   s.previous=undoable?prior:null
   s.p=check(next.p)
+  offer.clear()
   s.exampleId=next.exampleId||null
   s.campusQuote=s.exampleId==='campus'?next.campusQuote:null
   s.dirty=!!next.dirty
@@ -256,6 +259,7 @@ function handleRefreshForm(){
 function formSubmit(e){
   e.preventDefault()
   const form=e.target
+  if(form.id==='offerForm')return offer.submit()
   if(form.id==='replyForm')return preview()
   if(form.id!=='planForm')return
   const key=form.dataset.edit
@@ -378,7 +382,7 @@ function save(){
   }
 }
 function sheet(){
-  get('sheet').innerHTML=printView(s,{
+  get('sheet').innerHTML=modal==='offer'?offer.print():printView(s,{
     mode:printMode,modal,whichDay,allDays,message:get('message')?.value
   })
 }
@@ -427,6 +431,7 @@ function click(e) {
   const target=e.target.closest('button[data-do]')
   if(!target||target.disabled||target.getAttribute('aria-disabled')==='true')return
   const action=target.dataset.do
+  if(action==='offer'||action.startsWith('offer-'))return offer.action(action)
   switch(action) {
     case 'en':case 'es':return setLanguage(action)
     case 'dismiss':return dismiss()
@@ -514,6 +519,7 @@ function click(e) {
 function inputs(e){
   const el=e.target
   if(el.id==='dates')return shift(Number(el.value))
+  if(el.form?.id==='offerForm')return el.id==='offer-bill'?offer.select():offer.edit()
   if(el.form?.id==='replyForm')return preview()
   if(el.form?.id==='planForm'){
     if(el.id==='f-early'||el.id==='f-late')el.dataset.changed='true'
@@ -531,6 +537,7 @@ function inputs(e){
 }
 function change(e){
   const el=e.target
+  if(el.id==='offer-bill')return offer.select()
   switch(el.id){
     case 'choice':choose(Number(el.value));return showSolution(true)
     case 'withLabel':return updateText()

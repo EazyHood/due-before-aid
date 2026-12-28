@@ -108,7 +108,7 @@ export function dateSlider(u,f,curve){
   if(!span)return `<div class="single-date">${icon('calendar')}${t('One arrival date','Fecha de llegada')} ${pop('refund',fmt(f.arrival,true),'text','', 'pencil')}</div>`
   const label=t('Money available on','Dinero disponible el')
   const crossYear=r.early.slice(0,4)!==r.late.slice(0,4)
-  const text=fmt(f.arrival,true)+', '+(f.gap?t('short by ','faltan ')+money(f.gap):t('no gap','sin faltante'))
+  const text=fmt(f.arrival,true)+', '+(f.gap?t('short by ','faltan ')+money(f.gap)+(f.p.reserve?t(' to protect the reserve',' para la reserva'):''):t('no gap','sin faltante'))
   return `<div class="range">
     <div class="slider-date"><label for="dates">${label}</label><span id="pick">${fmt(f.arrival,true)}</span></div>
     <div class="runway">

@@ -12,6 +12,17 @@ const full={
   es:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']
 }
 const symbol={USD:'$',EUR:'€',GBP:'£',COP:'$',CAD:'$',MXN:'$',INR:'₹',AUD:'$',BRL:'R$',PEN:'S/',CLP:'$',JPY:'¥'}
+// With a positive floor, a reserve gap can coexist with a positive balance.
+export function reserveGap(u,amount,reserve) {
+  const {t,money}=u
+  if(!reserve||!amount)return ''
+  const low=reserve-amount
+  if(low>=0)return t('Payments fit. The low is ','Los pagos se cubren. El mínimo es ')+money(low)+
+    t(' against a reserve of ',' y la reserva es de ')+money(reserve)+'.'
+  return t('The gap includes ','El faltante incluye ')+money(-low)+t(' for bills and ',' para pagos y ')+
+    money(reserve)+t(' for the reserve.',' para la reserva.')
+}
+
 export function ui(lang,c='USD') {
   const es=lang==='es'
   const t=(en,esText)=>es?esText:en

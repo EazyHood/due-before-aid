@@ -10,7 +10,11 @@ OpenAI Codex agents were used extensively for research, design, implementation, 
 
 The original software and its documentation are provided under [MIT](LICENSE). Third-party fonts and services retain their own licenses or terms. The presentation soundtrack is separate from the software distribution.
 
+The local 1.1.0 edition adds the separate installment and fee comparison, the day breakdown, the questions for the payee and additional synthetic calendar checks, with the same Codex assistance. The original demonstration video predates these changes.
+
 ## Data and context
+
+* [University of Minnesota, payment plan](https://onestop.umn.edu/finances/billing-and-payment/payment-plan) and [CFPB, Tuition Payment Plans in Higher Education](https://www.consumerfinance.gov/data-research/research-reports/tuition-payment-plans-in-higher-education/) motivated checking charges and written terms. The $25 fee and the installment dates are invented for the example.
 
 * [GradBuddy developer guide](https://uat.gradbuddy.io/developers) and [Plan API specification](https://plan.gradbuddy.io/openapi.yaml) supply the educational annual-cost example. [The integration](src/gradbuddy.js) includes the exact fictional request and the numeric snapshot. The separate timing exercise, alternate amounts and dates were authored for this project.
 * [University of Minnesota, financial aid timeline](https://onestop.umn.edu/calendar/financial-aid-timeline) distinguishes aid applied to a student account from the delivery of a credit balance. Compare the school's [cost of attendance](https://onestop.umn.edu/finances/costs/cost-attendance) with the sponsor estimate.

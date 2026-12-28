@@ -4,13 +4,15 @@
 
 On August 25 you have $980. The deposit takes $300. By September 1 you owe $900 in rent. The books cost another $80 two days later. Groceries take $140 on September 12. The $1,400 university refund might reach your bank on August 31, or as late as September 8.
 
-[Try the calendar](https://eazyhood.github.io/due-before-aid/) · [Usar en español](https://eazyhood.github.io/due-before-aid/?lang=es) · [Offline kit](https://github.com/EazyHood/due-before-aid/releases/download/v1.0.2/due-before-aid-kit.zip) · [Guía en español](guide/guia.md)
+**Local edition 1.1.0** · [Planner](docs/index.html) · [Class exercise](docs/workshop.html) · [Guía en español](guide/guia.md) · [Checking an installment offer](guide/offer.md)
+
+Use the HTML in this copy for the new comparison. The [public site](https://eazyhood.github.io/due-before-aid/) and [previous release](https://github.com/EazyHood/due-before-aid/releases/tag/v1.0.2) are separate. In the kit, open `index.html` directly or choose `workshop.html` first.
 
 ![Move-in week in the browser, with the latest arrival selected](guide/calendar.jpg)
 
 ## Before showing the answer
 
-[Open the three-question class exercise](https://eazyhood.github.io/due-before-aid/workshop.html) or open `workshop.html` in the extracted kit. Predict the shortfall, choose a rent split and test a smaller refund. Check the reasoning in English or Spanish. Print a fresh worksheet before selecting answers. The sheet uses only fictional data and keeps responses in the page.
+[Open the three-question class exercise](docs/workshop.html) or open `workshop.html` in the extracted kit. Predict the shortfall, choose a rent split and test a smaller refund. Check the reasoning in English or Spanish. Print a fresh worksheet before selecting answers. The sheet uses only fictional data and keeps responses in the page.
 
 ## A one-minute experiment
 
@@ -20,6 +22,14 @@ On August 25 you have $980. The deposit takes $300. By September 1 you owe $900 
 4. Compare both schedules. Open **Draft a request** to review text for that bill alone. Nothing gets sent. Keep the original deadline unless the payee agrees in writing.
 
 Now try **Examples → Two due dates**. The two requests depend on each other. Decline either one, then both. For **Still short**, even the most generous allowed timing leaves $190 missing.
+
+## A charge that changes book day
+
+In **Move-in week**, choose **Compare installments**. The fictional offer divides $900 into $580, $160 and $160 and adds $25 on September 1. On September 3 there is $75 left for $80 books. The student ends with $935 and still misses a payment.
+
+Open **Where is the gap?**, then test a $20 fee. Restore the original terms and try collecting $25 on September 9. Both hypothetical changes cover the bills. The first saves $5. The second keeps the cost unchanged. Preview a question for the payee before printing. Only the terms are on that sheet. Closing the dialog returns printing to the private plan.
+
+The comparison replaces one bill, even a fixed one, under a separate offer. It accepts two to six installments and one fixed fee within the plan’s 366-day window. No offer is approved automatically. Drafts stay in memory for the current plan. See [the worked calculation, privacy notes and proof](guide/offer.md).
 
 ## From a year of aid to a day of rent
 
@@ -36,7 +46,7 @@ Open `docs/index.html` directly, or extract the kit and open `index.html` in a c
 * Save the original plan as JSON before reloading. The selected date, proposed changes and draft are temporary. Download the visible dates as CSV or use the print views for a paper conversation. Local files, copied text and printouts can expose your information. Keep them private.
 * No sign-in, tracking scripts or automatic plan storage. The host sees normal page requests. The only optional service request uses the same fixed fictional profile every time. See [data flow and limits](guide/method.md#privacy).
 
-This is a teaching and planning tool. It assumes fee-free changes, calendar days and only the events entered. It cannot determine aid eligibility, authorize payments or provide individual financial or legal advice.
+This is a teaching and planning tool. It uses calendar days and only the entered events. The split search assumes no charges. The separate installment comparison accepts one flat fee. It cannot determine aid eligibility, authorize payments or provide individual financial or legal advice.
 
 ## Build and reproduce
 

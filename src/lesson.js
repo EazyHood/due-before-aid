@@ -104,8 +104,8 @@ export function method(s) {
         'Probamos un pago y después dos si hace falta. De cada uno se aplaza una parte una sola vez. Minimizamos el total aplazado, luego la suma de cada monto por sus días extra y luego el total de días. Los empates se resuelven por identificador, plazo y monto.')}</p>
     </li>
     <li><h3>${t('Check before you act','Verifica antes de decidir')}</h3>
-      <p>${t('The calculation assumes zero fees and calendar days, including weekends and holidays. Check dates, bank holds, fees, penalties, written terms and payment methods. If a deposit is smaller or later, edit the plan and try again.',
-        'Se suponen cero recargos y días calendario, incluidos fines de semana y festivos. Revisa fechas, retenciones bancarias, recargos, penalizaciones, condiciones escritas y medios de pago. Si el depósito cambia de monto o fecha, actualiza el plan.')}</p>
+      <p>${t('The split search is fee-free. Compare installments tests one bill with an optional flat charge. Both use calendar days, including weekends and holidays. Check dates, bank holds, fees, penalties, written terms and payment methods. If a deposit is smaller or later, edit the plan and try again.',
+        'La búsqueda de aplazamientos supone cero recargos. Comparar cuotas prueba un pago con un cargo único opcional. Ambos cálculos usan días calendario, incluidos fines de semana y festivos. Revisa fechas, retenciones bancarias, recargos, penalizaciones, condiciones escritas y medios de pago. Si el depósito cambia de monto o fecha, actualiza el plan.')}</p>
       <p>${t('Up to 32 entries across 366 days and one uncertain refund. Dates after a split may extend into the next two months. A covered plan is conditional and covers only the entries shown.',
         'Hasta 32 movimientos en 366 días y un reembolso de fecha incierta. Un aplazamiento puede extenderse hasta 60 días más. La cobertura es condicional y se limita a los datos incluidos.')}</p></li>
   </ol>
@@ -115,15 +115,15 @@ export function method(s) {
 export function about(s){
   const {t}=s.u
   return `<h3>${t('Your plan stays in this tab','Tu plan se queda en esta pestaña')}</h3>
-    <p>${t('There is no sign-in, analytics or automatic saving. Download a JSON file to reopen it. Reloading clears your edits. Files are plain text. Keep them private, especially on a shared device. Avoid account numbers, real names or other identifiers.',
-      'No hay registro, analítica ni guardado automático. Descarga un JSON para abrirlo después. Recargar borra los cambios. Los archivos son texto sin cifrar. Protégelos sobre todo en equipos compartidos. Evita números de cuenta, nombres reales y otros identificadores.')}</p>
+    <p>${t('There is no sign-in, analytics or automatic saving. Save the original plan as JSON to reopen it. Reloading clears edits and installment drafts. Printing here on the main calendar includes your private plan. Files are plain text. Keep them private, especially on a shared device. Avoid account numbers, real names or other identifiers.',
+      'No hay registro, analítica ni guardado automático. Guarda el plan original en JSON para volver a abrirlo. Recargar borra los cambios y borradores de cuotas. Imprimir desde el calendario principal incluye tu plan privado. Los archivos son texto sin cifrar. Protégelos sobre todo en equipos compartidos. Evita números de cuenta, nombres reales y otros identificadores.')}</p>
     <p>${t('The optional GradBuddy refresh sends only a fixed public example. The host sees normal page requests. Following a link, exporting a file, printing or copying text can move information outside the tab.',
       'Actualizar GradBuddy es opcional y envía solo un ejemplo fijo y público. El alojamiento recibe las solicitudes normales de página. Abrir enlaces, exportar, imprimir o copiar puede sacar información de la pestaña.')}</p>
     <h3>${t('Use your own school’s terms','Consulta las condiciones de tu institución')}</h3>
     <p>${t('Examples are fictional. This planning tool cannot determine eligibility, promise funds, approve payment changes or provide individualized financial or legal advice. These university pages explain why dates and conditions matter.',
       'Los ejemplos son ficticios. Esta herramienta no determina elegibilidad, garantiza fondos, aprueba aplazamientos ni brinda asesoría financiera o jurídica individual. Estas guías universitarias explican por qué importan fechas y condiciones.')}</p>
     <ul class="sources">${sources.map(([name,url])=>`<li>${link(name,url)}</li>`).join('')}</ul>
-    <p>${link(t('Open source & credits','Código abierto y créditos'),code)} · v1.0.2</p>
+    <p>${link(t('Public project','Proyecto público'),code)} · ${t('Local edition','Edición local')} 1.1.0</p>
     <p class="tinyhelp">${t('Built with AI assistance. Original Blender scene, Bricolage Grotesque, IBM Plex Mono and Public Sans.','Creado con asistencia de IA. Escena original de Blender, Bricolage Grotesque, IBM Plex Mono y Public Sans.')}</p>`
 }
 

@@ -51,7 +51,7 @@ export function focusSummary(s) {
     t('Check the dates','Revisar las fechas'):t('Why a split falls short','Por qué no alcanza')
   if(selection)call=t('Check the latest date','Probar la fecha más tardía')
   let note=''
-  if(selection)note=t('If it arrives ','Si llega el ')+fmt(late.arrival)+', '+(late.gap?t('you’re short by ','faltan ')+money(late.gap):t('all bills are covered','se cubren los pagos'))+'.'
+  if(selection)note=t('If it arrives ','Si llega el ')+fmt(late.arrival)+', '+(late.gap?t('you’re short by ','faltan ')+money(late.gap)+(p.reserve?t(' to protect the reserve',' para la reserva'):''):t('all bills are covered','se cubren los pagos'))+'.'
   else if(reason==='two')note=t('Both approvals would be needed.','Haría falta la aprobación de ambos cambios.')
   else if(reason==='one')note=t('Ask first. Keep the original due date until approved.','Pide autorización. El vencimiento sigue vigente hasta que se apruebe.')
   if(firstUse){
@@ -62,6 +62,7 @@ export function focusSummary(s) {
     <h1 class="${f.gap?'short':'clear'} ${long} ${modest?'wraptitle':''}">${heading} <span>${safe(key)}${penline}</span></h1>
     <p class="explainer">${safe(explanation)}</p>
     <div class="ctas">${pop(firstUse?'add':'split',call,'mainbtn tall','','arrow')}</div>
+    ${p.items.some(x=>x.kind==='bill'&&x.amount>=2)?pop('offer',t('Compare installments','Comparar cuotas'),'text qo-open','bill','right'):''}
     ${note?`<div class="actionnote">${safe(note)}</div>`:''}`
 }
 function picFor(s,r){

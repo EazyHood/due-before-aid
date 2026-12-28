@@ -69,6 +69,10 @@ For each choice of up to two bills, postponing the maximum allowed amount for th
 
 A single day can sometimes prove the residual, such as a bill due before either allowed extension starts. In other cases different dates require incompatible pairs. The app only identifies a decisive date when there is such a witness. This check is `O(N²D)`. A partial fix is never presented as sufficient.
 
+## When the payee quotes installments or an extra charge
+
+Use the independent [installment comparison](offer.md) for this case. It replaces one original bill with the full quoted schedule, using a single flat fee. It cannot be combined with the free split above. The latest refund remains the stress case. A one-page printout from this dialog contains only the terms and a written question. Printing the main calendar exposes the private plan.
+
 ## Practice data and GradBuddy
 
 The saved fictional [request](../src/gradbuddy.js) uses an off-campus Economics student in Minnesota. The observed annual example on 2026-12-26 used version 2026.11.09. Tuition and fees ($18,975), housing and food ($17,284), plus other costs ($3,693) sum to $39,952. Subtract estimated grants ($26,280) and a family contribution ($2,500) to get $11,172 before financing. The school's [published budget](https://onestop.umn.edu/finances/costs/cost-attendance) can differ.

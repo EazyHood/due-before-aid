@@ -1,10 +1,10 @@
 # Due Before Aid en español
 
-[Abre el planificador en español](https://eazyhood.github.io/due-before-aid/?lang=es) o descomprime el kit, abre `index.html` y pulsa **ES**. En el repositorio, la página está en `docs/index.html`. El selector de idioma traduce los controles y los ejemplos. Los nombres que escribas en tu plan se conservan.
+Descomprime el kit, abre `index.html` y pulsa **ES**. En el repositorio, la página está en `docs/index.html`. El selector de idioma traduce los controles y ejemplos. Los nombres que escribas en tu plan se conservan. La [versión pública anterior](https://eazyhood.github.io/due-before-aid/?lang=es) es independiente.
 
 ## Antes de ver la solución
 
-Prueba la [actividad de tres preguntas](https://eazyhood.github.io/due-before-aid/workshop.html?lang=es) o abre `workshop.html` en el kit y pulsa **Español**. Para trabajar en grupo puedes imprimir la hoja en blanco antes de elegir las respuestas. Al pulsar **Comprobar respuestas** verás la explicación de cada paso. El ejercicio usa solo el caso ficticio.
+Prueba la [actividad de tres preguntas](../docs/workshop.html) o abre `workshop.html` en el kit y pulsa **Español**. Para trabajar en grupo puedes imprimir la hoja en blanco antes de elegir las respuestas. Al pulsar **Comprobar respuestas** verás la explicación de cada paso. El ejercicio usa solo el caso ficticio.
 
 ## ¿En qué momento faltan los 300 dólares?
 
@@ -18,6 +18,21 @@ Antes de abrir la propuesta, intenta localizar la primera fecha en que el saldo 
 6. Compara los dos calendarios y abre **Preparar solicitud**. Revisa el borrador. Puedes editarlo y descargarlo. La aplicación no lo envía por ti. Si el vencimiento es hoy o ya pasó, el texto pregunta por las opciones disponibles y omite la propuesta de fechas.
 
 **Para explicar el cálculo.** Al mover una parte del alquiler del día 1 al 9, esa cantidad queda disponible del 1 al 8, ambos incluidos. El día 9 se usa y se vuelve al mismo saldo del calendario original. El algoritmo busca uno o dos pagos que cubran todos los días en rojo. Entre opciones válidas prefiere menos solicitudes, menor importe aplazado y luego menos dinero retenido durante menos tiempo. Por último vuelve a calcular la cuenta día por día. La [demostración en inglés](method.md) explica por qué basta con probar esos intervalos.
+
+## ¿Y si hay que pagar para dividir la cuenta?
+
+En esta copia 1.1.0, elige **Comparar cuotas** en *Semana de mudanza*. Tres cuotas de 580, 160 y 160 USD sustituyen el alquiler de 900. El caso ficticio cobra otros 25 USD el 1 de septiembre. El saldo al final del ejercicio es positivo y aun así faltan 5 USD para los libros.
+
+1. Abre **¿De dónde sale el faltante?**. El día 3 empieza con 75 y los libros cuestan 80. El reembolso llega después.
+2. Prueba el cargo de 20. Ese es el máximo para el día 1. Con 20,01 falta un centavo. El cargo de 20 deja 940 al final.
+3. Recupera las condiciones anteriores. Prueba el 9 de septiembre sin cambiar los 25. Quedan 935 y los pagos están cubiertos. Si el cobro se mueve solo al día 8, se descuenta antes de recibir el reembolso.
+4. Abre **Ver la consulta para quien cobra**. La impresión desde **esa ventana** incluye el importe y la fecha originales, las nuevas cuotas y el cargo. Revisa también el encabezado y el pie de página que añada el navegador. Si cierras la ventana, imprimir desde el planificador vuelve a mostrar el plan privado. La página no envía mensajes.
+
+Si marcas una reserva de 10 USD y bajas el cargo a 15, el peor saldo sigue en 5 USD. Los pagos se cubren. Faltan 5 para conservar la reserva. Con un cargo de 25, el peor saldo es −5. Harían falta 5 para los pagos y 10 para la reserva.
+
+Puedes probar un pago de al menos dos unidades mínimas, incluso si es fijo. Reparte exactamente el pago en dos a seis cuotas positivas, por orden de fecha, y separa el cargo único. Si no hay cargo, escribe 0. Usa una sola moneda y las primeras 366 fechas a partir del inicio. Incluye los demás compromisos hasta el último cobro. La comparación usa el reembolso más tardío con independencia del selector. El cálculo de cuotas es independiente de la búsqueda gratuita de aplazamientos. Confirma los cambios y todos los cargos por escrito antes de modificar el calendario real. Intereses, sanciones, cambios de matrícula y cobros múltiples requieren verificar las condiciones aparte.
+
+Cada pago conserva su borrador al cerrar el comparador. Puedes deshacer el último cambio rápido de cada pago hasta que edites ese borrador. Se descarta al cambiar los datos del plan, abrir otro plan, deshacer una edición del plan o recargar. **Vaciar** limpia el borrador seleccionado. Para guardar tu consulta aparte, revisa lo que vas a imprimir.
 
 ## Para usarlo con tus propios datos
 
