@@ -98,6 +98,13 @@ export function classroom(){
       </form>
     </section>
   </main>
+  <aside class="extra">
+    <h2>${tr('Would you pay $25 for two more days?','¿Pagarías $25 por dos días más?')}</h2>
+    <p>${tr('Return to the four original bills. Suppose the payee declines the free split. Compare paying all $900 on September 1 with three installments plus $25. Which works if $440 clears on August 31? What if $465 clears on September 2?',
+      'Vuelve a los cuatro pagos originales. Supón que rechazan el aplazamiento sin cargo. Compara pagar los $900 el 1 de septiembre con tres cuotas más $25. ¿Qué opción funciona si recibes $440 el 31 de agosto? ¿Y si recibes $465 el 2 de septiembre?')}</p>
+    <a lang="en" href="index.html?exercise=offer">Try the installment offer →</a>
+    <a lang="es" href="index.html?lang=es&amp;exercise=offer">Probar las cuotas →</a>
+  </aside>
   <footer><b>${tr('Fictional classroom exercise','Ejercicio de clase ficticio')}</b>
     <a lang="en" href="index.html">Check each day in the planner →</a>
     <a lang="es" href="index.html?lang=es">Revisar los días en el planificador →</a>

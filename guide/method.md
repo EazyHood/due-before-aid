@@ -71,7 +71,7 @@ A single day can sometimes prove the residual, such as a bill due before either 
 
 ## When the payee quotes installments or an extra charge
 
-Use the independent [installment comparison](offer.md) for this case. It replaces one original bill with the full quoted schedule, using a single flat fee. It cannot be combined with the free split above. The latest refund remains the stress case. A one-page printout from this dialog contains only the terms and a written question. Printing the main calendar exposes the private plan.
+Use the independent [installment comparison](offer.md) for this case. It replaces one original bill with the full quoted schedule, using a single flat fee. It cannot be combined with the free split above. The main comparison uses the latest refund date. The [separate deposit test](offer.md#how-amount-and-date-interact) can vary the amount and date for both schedules. A one-page printout from this dialog contains only the terms and a written question. Printing the main calendar exposes the private plan.
 
 ## Practice data and GradBuddy
 
@@ -83,7 +83,7 @@ Through October 1, adding a second $900 rent payment makes the bills $2,320. Sta
 
 ## Privacy
 
-The planner works in the tab's memory. Reloading clears application state. JSON stores the original ledger and, for an unedited exercise, its case identifier and any necessary annual example figures. The app validates file size (64 KiB), exact fields, real dates, integer tokens, duplicate keys and example consistency. Imported sponsor figures remain labeled unverified. CSV exports the selected table. Drafts are editable and separate. Inspect labels, longer reports and downloaded files before sharing. Neither JSON nor plain text is encrypted.
+The planner works in the tab's memory. Undo holds the previous plan in memory even after opening an example. Save what you need and reload to clear the application state before sharing this device. Each fee-free proposal remembers a separate reply across language changes and reopening. Editing or replacing the plan, undoing a plan change or reloading clears the drafts. JSON stores the original ledger and, for an unedited exercise, its case identifier and any necessary annual example figures. The app validates file size (64 KiB), exact fields, real dates, integer tokens, duplicate keys and example consistency. Imported sponsor figures remain labeled unverified. CSV exports the selected table. Drafts are editable and separate. Inspect labels, longer reports and downloaded files before sharing. Neither JSON nor plain text is encrypted.
 
 The optional refresh uses a fixed body and only accepts a cancellation signal from the caller. It omits credentials and referrer and rejects redirects. The service receives normal network metadata such as an IP address. Its temporary planner link and explanation are kept out of saved plans. The site host and any links you choose to open have their own policies. Exact details are in [gradbuddy.js](../src/gradbuddy.js), [archive.js](../src/archive.js) and [build.mjs](../tools/build.mjs).
 

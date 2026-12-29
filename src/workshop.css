@@ -84,3 +84,8 @@ footer b{font-weight:510}
  input{width:10pt;height:10pt}
  footer{padding:4pt 0;border:0}
 }
+.extra{margin:0 0 32px;border-left:4px solid #293de3;padding:6px 0 6px clamp(14px,3vw,30px);max-width:52rem}
+.extra h2{margin:0 0 9px}
+.extra p{margin:0 0 8px;line-height:1.55}
+.extra a{display:inline-block;padding-block:8px}
+@media print{.extra{display:none}}

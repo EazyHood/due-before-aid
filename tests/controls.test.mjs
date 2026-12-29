@@ -6,7 +6,7 @@ import {archive,restore} from '../src/archive.js'
 import {dayViews,solutionPanel} from '../src/answers.js'
 import {forecast,arrivalCurve} from '../src/calendar.js'
 import {solve,describe,remainder} from '../src/split.js'
-import {attempt,replyData,tryPreset} from '../src/reply.js'
+import {attempt,replyData,tryPreset,counteroffers} from '../src/reply.js'
 import {printView} from '../src/print.js'
 import {costs} from '../src/lesson.js'
 import {outer} from '../src/desk.js'
@@ -111,4 +111,41 @@ test('Diagnostics for a tight minimum state the exact residual',()=>{
   const result=solutionPanel(s)
   assert.match(result,/\$299\.99/)
   assert.match(result,/\$0\.01/)
+})
+
+test('A one-cent gap survives rebuilding the example in the other language',()=>{
+  const book=counteroffers()
+  const us=app(example('keys','en')),es=app(example('keys','es'),'es')
+  const data=replyData(us.late,us.solution.best)
+  data['later-r2']='299.99'
+  book.remember(us.solution.best,data,'en')
+  data['later-r2']='300'
+  for(const lang of ['en','es']){
+    const plan=lang==='es'?es:us
+    const restored=book.read(plan.solution.best,lang,'USD')
+    assert.equal(restored['later-r2'],lang==='es'?'299,99':'299.99')
+    assert.equal(attempt(plan.late,plan.solution.best,restored).next.gap,1)
+    restored['date-r2']=''
+  }
+  book.clear()
+  assert.equal(book.read(us.solution.best,'en','USD'),null)
+  assert.equal(book.read(undefined,'en','USD'),null)
+})
+
+test('Changing terms or bills never merges partial replies or silently validates invalid input',()=>{
+  const book=counteroffers()
+  const one=[{id:'r2',later:30000,wait:8}]
+  const two=[{id:'r1',later:100,wait:2}]
+  const more=[{...one[0],later:30001}]
+  const sooner=[{...one[0],wait:7}]
+  assert.equal(book.locate([two,one],structuredClone(one)),1)
+  assert.equal(book.locate([two,one],sooner),0)
+  assert.equal(book.locate([],undefined),0)
+  const input={'later-r2':'299.','date-r2':''}
+  book.remember(one,input,'en')
+  book.remember(two,{'later-r1':'1','date-r1':'2027-09-04'},'en')
+  assert.deepEqual(book.read(one,'es','USD'),input)
+  for(const choice of [more,sooner,[...one,...two]])assert.equal(book.read(choice,'en','USD'),null)
+  assert.equal(book.read(two,'es','COP')['later-r1'],'1')
+  assert.equal(book.read(two,'es','COP')['date-r1'],'2027-09-04')
 })

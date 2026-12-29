@@ -1,10 +1,10 @@
 # Due Before Aid en español
 
-Descomprime el kit, abre `index.html` y pulsa **ES**. En el repositorio, la página está en `docs/index.html`. El selector de idioma traduce los controles y ejemplos. Los nombres que escribas en tu plan se conservan. La [versión pública anterior](https://eazyhood.github.io/due-before-aid/?lang=es) es independiente.
+Descomprime el kit, abre `index.html` y pulsa **ES**. En el repositorio, la página está en `docs/index.html`. El selector de idioma traduce los controles y ejemplos. Los nombres que escribas en tu plan se conservan. También puedes usar la [versión en línea](https://eazyhood.github.io/due-before-aid/?lang=es).
 
 ## Antes de ver la solución
 
-Prueba la [actividad de tres preguntas](../docs/workshop.html) o abre `workshop.html` en el kit y pulsa **Español**. Para trabajar en grupo puedes imprimir la hoja en blanco antes de elegir las respuestas. Al pulsar **Comprobar respuestas** verás la explicación de cada paso. El ejercicio usa solo el caso ficticio.
+Prueba la [actividad de tres preguntas](https://eazyhood.github.io/due-before-aid/workshop.html?lang=es) o abre `workshop.html` en el kit y pulsa **Español**. Para trabajar en grupo puedes imprimir la hoja en blanco antes de elegir las respuestas. Al pulsar **Comprobar respuestas** verás la explicación de cada paso. El ejercicio usa solo el caso ficticio.
 
 ## ¿En qué momento faltan los 300 dólares?
 
@@ -21,7 +21,7 @@ Antes de abrir la propuesta, intenta localizar la primera fecha en que el saldo 
 
 ## ¿Y si hay que pagar para dividir la cuenta?
 
-En esta copia 1.1.0, elige **Comparar cuotas** en *Semana de mudanza*. Tres cuotas de 580, 160 y 160 USD sustituyen el alquiler de 900. El caso ficticio cobra otros 25 USD el 1 de septiembre. El saldo al final del ejercicio es positivo y aun así faltan 5 USD para los libros.
+Elige **Comparar cuotas** en *Semana de mudanza*. Tres cuotas de 580, 160 y 160 USD sustituyen el alquiler de 900. El caso ficticio cobra otros 25 USD el 1 de septiembre. El saldo al final del ejercicio es positivo y aun así faltan 5 USD para los libros.
 
 1. Abre **¿De dónde sale el faltante?**. El día 3 empieza con 75 y los libros cuestan 80. El reembolso llega después.
 2. Prueba el cargo de 20. Ese es el máximo para el día 1. Con 20,01 falta un centavo. El cargo de 20 deja 940 al final.
@@ -34,7 +34,23 @@ Puedes probar un pago de al menos dos unidades mínimas, incluso si es fijo. Rep
 
 Cada pago conserva su borrador al cerrar el comparador. Puedes deshacer el último cambio rápido de cada pago hasta que edites ese borrador. Se descarta al cambiar los datos del plan, abrir otro plan, deshacer una edición del plan o recargar. **Vaciar** limpia el borrador seleccionado. Para guardar tu consulta aparte, revisa lo que vas a imprimir.
 
+## ¿Pagarías 25 dólares por tener dos días más?
+
+Supón que rechazan el aplazamiento sin cargo. Compara las tres cuotas con pagar los 900 USD de una sola vez el 1 de septiembre. Si en cambio aceptan por escrito 600 ese día y 300 el 9 de septiembre sin cargo, bastan 440 USD disponibles el 8 de septiembre. Así los 680 que quedan tras el depósito cubren 600 de alquiler y 80 de libros, y los 440 cubren el resto del alquiler y el mercado.
+
+En el [ejemplo con cuotas](https://eazyhood.github.io/due-before-aid/?lang=es&exercise=offer), deja el cargo de 25 USD el 1 de septiembre. Usa los cuatro pagos originales y reserva cero. Abre **¿Y si cambia el reembolso?**. Las dos franjas usan las mismas fechas. La parte lisa muestra cuándo alcanza el dinero y las rayas marcan un faltante. La línea negra señala la fecha que pruebas.
+
+- Pulsa **Original** en la prueba. Si recibes 440 USD el 31 de agosto, el alquiler completo y los demás pagos quedan cubiertos. Terminas justo en cero. Con las cuotas te faltan 25 el 22 de septiembre.
+- Pulsa **Cuotas**. Con 465 USD el 2 de septiembre se cubre todo en cuotas. Con el calendario original ya te faltaban 220 para el alquiler el día 1. En la prueba escribe **464,99**. Con las cuotas faltará un centavo al final.
+- Avanza al **3 de septiembre** y escribe **1400**. Las cuotas dejan 75 para libros de 80. El problema ahora es cuándo puedes usar el dinero.
+
+Abre **Comparar saldos mínimos** dentro de la prueba. Con 465 USD el 2 de septiembre, el saldo final con cuotas es cero. **Mínimos con cuotas** encima de la prueba mantiene el supuesto inicial de 1400 el 8 de septiembre y el saldo final de 935. Cada tabla indica el monto y la fecha que usa. Las flechas junto al selector avanzan o retroceden un día.
+
+La prueba solo cambia las dos franjas, su explicación y su propia tabla. Usa **Original** y **Cuotas** para repetir los dos casos. Pulsa **Restablecer la prueba** para volver al reembolso del plan. Se conservan los borradores de cada pago mientras trabajas en ese plan. La prueba no aparece en el JSON, en el CSV ni en la hoja para quien cobra. Si defines el reembolso en cero en el plan principal, la prueba no aparece.
+
 ## Para usarlo con tus propios datos
+
+Deshacer puede recuperar el plan anterior aunque abras un ejemplo. En un equipo compartido, guarda lo que necesites y recarga antes de ceder el equipo. Las contraofertas se conservan por propuesta al alternar idiomas o cerrar la ventana de diálogo. Se borran al editar o sustituir el plan, deshacer un cambio del plan o recargar la página.
 
 - Guarda primero una copia si quieres conservar el plan abierto. En **Nuevo plan**, elige una sola moneda y una fecha inicial. Escribe el dinero que ya puedes usar y la reserva que te propones mantener intacta.
 - Añade cada ingreso en la fecha en que puedes gastarlo. Para un reembolso incierto, introduce la cantidad realmente disponible y las fechas más temprana y más tardía. Para probar qué pasaría si no llega, deja desmarcada **Espero un reembolso de ayuda** al crear el plan. Si ya lo añadiste, abre **Reembolso de ayuda**, pulsa **Eliminar** y, al terminar la comparación, usa **Deshacer**. Evita contar dos veces un ingreso incluido en el saldo inicial.

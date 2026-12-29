@@ -4,15 +4,15 @@
 
 On August 25 you have $980. The deposit takes $300. By September 1 you owe $900 in rent. The books cost another $80 two days later. Groceries take $140 on September 12. The $1,400 university refund might reach your bank on August 31, or as late as September 8.
 
-**Local edition 1.1.0** · [Planner](docs/index.html) · [Class exercise](docs/workshop.html) · [Guía en español](guide/guia.md) · [Checking an installment offer](guide/offer.md)
+**1.2.0** · [Planner](https://eazyhood.github.io/due-before-aid/) · [Test the installment offer](https://eazyhood.github.io/due-before-aid/?exercise=offer) · [Class exercise](https://eazyhood.github.io/due-before-aid/workshop.html) · [Guía en español](guide/guia.md) · [Checking an installment offer](guide/offer.md)
 
-Use the HTML in this copy for the new comparison. The [public site](https://eazyhood.github.io/due-before-aid/) and [previous release](https://github.com/EazyHood/due-before-aid/releases/tag/v1.0.2) are separate. In the kit, open `index.html` directly or choose `workshop.html` first.
+For offline use, extract [the kit](https://github.com/EazyHood/due-before-aid/releases/tag/v1.2.0) and open `index.html` or `workshop.html`. The same pages are under `docs/` in the source tree.
 
 ![Move-in week in the browser, with the latest arrival selected](guide/calendar.jpg)
 
 ## Before showing the answer
 
-[Open the three-question class exercise](docs/workshop.html) or open `workshop.html` in the extracted kit. Predict the shortfall, choose a rent split and test a smaller refund. Check the reasoning in English or Spanish. Print a fresh worksheet before selecting answers. The sheet uses only fictional data and keeps responses in the page.
+[Open the three-question class exercise](https://eazyhood.github.io/due-before-aid/workshop.html) or open `workshop.html` in the extracted kit. Predict the shortfall, choose a rent split and test a smaller refund. Check the reasoning in English or Spanish. Print a fresh worksheet before selecting answers. The sheet uses only fictional data and keeps responses in the page.
 
 ## A one-minute experiment
 
@@ -31,6 +31,20 @@ Open **Where is the gap?**, then test a $20 fee. Restore the original terms and 
 
 The comparison replaces one bill, even a fixed one, under a separate offer. It accepts two to six installments and one fixed fee within the plan’s 366-day window. No offer is approved automatically. Drafts stay in memory for the current plan. See [the worked calculation, privacy notes and proof](guide/offer.md).
 
+## How much has to clear, and by when?
+
+Suppose the payee turns down your fee-free request. Compare the full **$900 on September 1** with the three installments and the $25 fee. In **What if the refund changes?**, select **Original** and then **Offer**. Each button tests the minimum refund on the last day that works.
+
+* **$440 on August 31.** The original calendar works. The installments leave a $25 gap at the last payment.
+* **$465 on September 2.** The installments work. The original calendar was already $220 short when rent came due.
+* Change $465 to **$464.99**. The last installment misses by a cent. Now try $1,400 on September 3. Even that larger amount comes too late for the books.
+
+Open **Compare daily lows** in the refund test. With $465 on September 2, the installments end at $0. **Installment lows** above the test still traces the original assumption of $1,400 on September 8. The dates next to each heading identify the two cases.
+
+The fee buys two days compared with paying all $900 at once. If the payee accepts **$600 on September 1 and $300 on September 9 with no fee**, the same four bills are covered with just $440 clearing on September 8. Confirm which terms are available before choosing.
+
+Test other amounts and dates without changing the plan. [Check the exact calculation](guide/offer.md#how-amount-and-date-interact) against an independent event walk across 704,232 synthetic scenarios.
+
 ## From a year of aid to a day of rent
 
 **College costs** lets a class trace a fixed, fictional [GradBuddy](https://uat.gradbuddy.io/developers) example through an annual estimate and a separate, invented calendar. The saved version works offline. Inspect the request before choosing **Refresh from GradBuddy**. The app can recompute the lesson from a live result without sending any personal plan entries.
@@ -44,6 +58,7 @@ Open `docs/index.html` directly, or extract the kit and open `index.html` in a c
 * Enter one currency per plan, a starting balance and an optional reserve. Use whole units for COP, CLP and JPY in this tool. Enter other amounts with up to two decimals. There is no currency conversion.
 * Include all known payments and spendable income. For a fixed bill, leave **I could ask about paying part or all later** unchecked. To test a change, select it, enter 1–60 extra days and specify the minimum due on the original date.
 * Save the original plan as JSON before reloading. The selected date, proposed changes and draft are temporary. Download the visible dates as CSV or use the print views for a paper conversation. Local files, copied text and printouts can expose your information. Keep them private.
+* Undo can bring back the previous plan even after opening an example. Save what you need and reload before handing over a shared device. Each fee-free proposal keeps a separate counteroffer in memory. Changing the plan, opening a different plan or reloading clears the drafts.
 * No sign-in, tracking scripts or automatic plan storage. The host sees normal page requests. The only optional service request uses the same fixed fictional profile every time. See [data flow and limits](guide/method.md#privacy).
 
 This is a teaching and planning tool. It uses calendar days and only the entered events. The split search assumes no charges. The separate installment comparison accepts one flat fee. It cannot determine aid eligibility, authorize payments or provide individual financial or legal advice.

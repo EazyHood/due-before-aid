@@ -51,3 +51,31 @@ export function missingAid(f) {
   const p={...f.p,refund:{...f.p.refund,amount:0}}
   return forecast(p,f.arrival,f.changes)
 }
+
+// Keep a separate draft for each proposed set of terms. A locale switch
+// rebuilds the example, so use the bill ids and terms, never their labels.
+export function counteroffers(){
+  const drafts=new Map()
+  const key=parts=>JSON.stringify(parts?.map(({id,later,wait})=>[id,later,wait]))
+  function remember(base,values,lang){
+    drafts.set(key(base),{lang,values:{...values}})
+  }
+  function read(base,lang,currency){
+    const found=drafts.get(key(base))
+    if(!found)return null
+    const data={...found.values}
+    if(found.lang!==lang){
+      for(const {id} of base){
+        const field='later-'+id
+        const amount=fromText(data[field],currency)
+        if(amount!==null)data[field]=moneyText(amount,currency,lang)
+      }
+    }
+    return data
+  }
+  function locate(choices,base){
+    const current=key(base)
+    return Math.max(0,choices.findIndex(parts=>key(parts)===current))
+  }
+  return {remember,read,locate,clear:()=>drafts.clear()}
+}

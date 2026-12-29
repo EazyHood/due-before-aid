@@ -112,18 +112,23 @@ export function method(s) {
   ${link(t('Read the method and tests','Ver el método y las pruebas'),code+'/blob/main/guide/method.md')}`
 }
 
+function sharedDevice(t){
+  return `<p class="tinyhelp">${t('Sharing this device? Undo can bring back your previous plan even after you open an example. Save any work you need, then reload before handing over.','¿Compartes el equipo? Deshacer puede recuperar el plan anterior incluso después de abrir un ejemplo. Guarda lo que necesites y recarga la página antes de ceder el equipo.')}</p>`
+}
+
 export function about(s){
   const {t}=s.u
   return `<h3>${t('Your plan stays in this tab','Tu plan se queda en esta pestaña')}</h3>
-    <p>${t('There is no sign-in, analytics or automatic saving. Save the original plan as JSON to reopen it. Reloading clears edits and installment drafts. Printing here on the main calendar includes your private plan. Files are plain text. Keep them private, especially on a shared device. Avoid account numbers, real names or other identifiers.',
-      'No hay registro, analítica ni guardado automático. Guarda el plan original en JSON para volver a abrirlo. Recargar borra los cambios y borradores de cuotas. Imprimir desde el calendario principal incluye tu plan privado. Los archivos son texto sin cifrar. Protégelos sobre todo en equipos compartidos. Evita números de cuenta, nombres reales y otros identificadores.')}</p>
+    <p>${t('There is no sign-in, analytics or automatic saving. Save the original plan as JSON to reopen it. Reloading clears edits and drafts. Printing the main calendar includes your private plan. Files are plain text. Keep them private, especially on a shared device. Avoid account numbers, real names or other identifiers.',
+      'No hay registro, analítica ni guardado automático. Guarda el plan original en JSON para volver a abrirlo. Recargar borra los cambios y borradores. Imprimir desde el calendario principal incluye tu plan privado. Los archivos son texto sin cifrar. Protégelos sobre todo en equipos compartidos. Evita números de cuenta, nombres reales y otros identificadores.')}</p>
+    ${sharedDevice(t)}
     <p>${t('The optional GradBuddy refresh sends only a fixed public example. The host sees normal page requests. Following a link, exporting a file, printing or copying text can move information outside the tab.',
       'Actualizar GradBuddy es opcional y envía solo un ejemplo fijo y público. El alojamiento recibe las solicitudes normales de página. Abrir enlaces, exportar, imprimir o copiar puede sacar información de la pestaña.')}</p>
     <h3>${t('Use your own school’s terms','Consulta las condiciones de tu institución')}</h3>
     <p>${t('Examples are fictional. This planning tool cannot determine eligibility, promise funds, approve payment changes or provide individualized financial or legal advice. These university pages explain why dates and conditions matter.',
       'Los ejemplos son ficticios. Esta herramienta no determina elegibilidad, garantiza fondos, aprueba aplazamientos ni brinda asesoría financiera o jurídica individual. Estas guías universitarias explican por qué importan fechas y condiciones.')}</p>
     <ul class="sources">${sources.map(([name,url])=>`<li>${link(name,url)}</li>`).join('')}</ul>
-    <p>${link(t('Public project','Proyecto público'),code)} · ${t('Local edition','Edición local')} 1.1.0</p>
+    <p>${link(t('Public project','Proyecto público'),code)} · ${t('Version','Versión')} 1.2.0</p>
     <p class="tinyhelp">${t('Built with AI assistance. Original Blender scene, Bricolage Grotesque, IBM Plex Mono and Public Sans.','Creado con asistencia de IA. Escena original de Blender, Bricolage Grotesque, IBM Plex Mono y Public Sans.')}</p>`
 }
 
@@ -154,5 +159,6 @@ export function files(s,menu=false){
     ${pop('about',t('Privacy & sources','Privacidad y fuentes'),'link','lock')}
   </div>
   <p class="tinyhelp">${t('Only JSON reopens as a plan. It stores the original entries. The slider, suggested splits and drafts stay out of the file. Downloads are unencrypted.','Solo el JSON vuelve a abrirse como plan. Guarda los movimientos originales. El selector de fecha, las propuestas y los borradores quedan fuera del archivo. Las descargas no están cifradas.')}</p>
+  ${sharedDevice(t)}
   <div role="alert" id="fileNote"></div>`
 }

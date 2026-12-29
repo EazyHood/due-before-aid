@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-dGvm/uZwEaPgPDdSk6Zs/RSGa1ORbcquSGCUeIE0l3E='; style-src 'sha256-7ejyU2VvRMWqMTL0IuLZpRm6shAbwNC5q8zeZhmk1ng='; connect-src 'none'; img-src data:; font-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-dGvm/uZwEaPgPDdSk6Zs/RSGa1ORbcquSGCUeIE0l3E='; style-src 'sha256-QDRAZLF0EABeWPaGDdc86qqItDnY3G5Myh/KaZdxR5A='; connect-src 'none'; img-src data:; font-src data:">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf8f1">
 <meta name="referrer" content="no-referrer">
@@ -96,7 +96,12 @@ footer b{font-weight:510}
  label,label:has(:checked){min-height:auto;font-size:10pt;padding:1.6pt 6pt;color:black;background:white;border:0}
  input{width:10pt;height:10pt}
  footer{padding:4pt 0;border:0}
-}</style>
+}
+.extra{margin:0 0 32px;border-left:4px solid #293de3;padding:6px 0 6px clamp(14px,3vw,30px);max-width:52rem}
+.extra h2{margin:0 0 9px}
+.extra p{margin:0 0 8px;line-height:1.55}
+.extra a{display:inline-block;padding-block:8px}
+@media print{.extra{display:none}}</style>
 </head>
 <body>
 <header>
@@ -147,6 +152,12 @@ footer b{font-weight:510}
       </form>
     </section>
   </main>
+  <aside class="extra">
+    <h2><span lang="en">Would you pay $25 for two more days?</span><span lang="es">¿Pagarías $25 por dos días más?</span></h2>
+    <p><span lang="en">Return to the four original bills. Suppose the payee declines the free split. Compare paying all $900 on September 1 with three installments plus $25. Which works if $440 clears on August 31? What if $465 clears on September 2?</span><span lang="es">Vuelve a los cuatro pagos originales. Supón que rechazan el aplazamiento sin cargo. Compara pagar los $900 el 1 de septiembre con tres cuotas más $25. ¿Qué opción funciona si recibes $440 el 31 de agosto? ¿Y si recibes $465 el 2 de septiembre?</span></p>
+    <a lang="en" href="index.html?exercise=offer">Try the installment offer →</a>
+    <a lang="es" href="index.html?lang=es&amp;exercise=offer">Probar las cuotas →</a>
+  </aside>
   <footer><b><span lang="en">Fictional classroom exercise</span><span lang="es">Ejercicio de clase ficticio</span></b>
     <a lang="en" href="index.html">Check each day in the planner →</a>
     <a lang="es" href="index.html?lang=es">Revisar los días en el planificador →</a>

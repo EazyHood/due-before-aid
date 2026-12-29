@@ -1,3 +1,4 @@
+import {mountRefund} from './refund-view.js'
 import {fromText,moneyText,ordered,last,places,PlanError,isDay,LIMITS} from './model.js'
 import {reviewOffer,MAX_PARTS} from './offer.js'
 import {safe,shortName,reserveGap} from './lang.js'
@@ -145,7 +146,7 @@ function compare(s,v){
   }
   const wide=[v.principal,v.total,v.originalGap,v.gap,v.originalClose,v.close].some(x=>money(x).length>10)
   return `<div class="qo-card ${danger?'qo-gap':'qo-ok'} ${wide?'qo-wide':''}">
-    <div>${p.refund.amount?t('If funds clear on ','Si el dinero llega el ')+fmt(p.refund.late,true):t('On this calendar','En este calendario')}</div>
+    <div>${p.refund.amount?t('If ','Si llegan ')+money(p.refund.amount)+t(' clears on ',' el ')+fmt(p.refund.late,true):t('On this calendar','En este calendario')}</div>
     <div class="qo-headline">${headline}</div>
     <div>${timing} ${protectedAmount}</div>
     <div class="qo-stitch" aria-hidden="true"></div>
@@ -184,24 +185,25 @@ function alternatives(s,v,canUndo){
 
 function ledger(s,v,expanded){
   const {u:{t,money,fmt},p}=s
-  const dated=v.rows.filter((d,i)=>!i||d.bills||d.credits||d.part||d.fee||d.date===v.bill.date)
+  const dated=v.rows.filter((d,i)=>!i||i===v.rows.length-1||d.bills||d.credits||d.part||d.fee||d.date===v.bill.date)
+  const deposit=p.refund.amount?money(p.refund.amount)+t(' on ',' el ')+fmt(p.refund.late,true):t('No refund','Sin reembolso')
   return `<details class="qo-days"${expanded?' open':''}>
-    <summary>${t('Trace the daily lows','Revisar los saldos mínimos')}</summary>
-    <p>${t('Debit days and credit days only, plus the start and original due date. The low comes before any credit that day.','Se muestran los movimientos, el inicio y el vencimiento original. El saldo mínimo se calcula antes de sumar los ingresos del día.')}</p>
-    <table><caption>${t('Tested dates · ','Fechas de la prueba · ')}${p.currency}</caption>
+    <summary>${t('Installment lows','Mínimos con cuotas')} · ${deposit}</summary>
+    <p>${t('Payments and credits, plus the start, end and original due date. The low comes before any credit that day.','Se muestran los movimientos, el inicio, el cierre y el vencimiento original. El saldo mínimo se calcula antes de sumar los ingresos del día.')}</p>
+    <table><caption>${t('Installments','Cuotas')} · ${deposit} · ${p.currency}</caption>
       <thead><tr><th scope="col">${t('Date','Fecha')}</th><th scope="col">${t('Low','Mínimo')}</th>
       <th scope="col">${t('Close','Cierre')}</th><th scope="col">${t('Gap','Falta')}</th></tr></thead>
       <tbody>${dated.map(d=>`<tr>
-        <th scope="row">${fmt(d.date,true)}${d.part?`<small>${t('Installments ','Cuotas ')}${money(d.part)}</small>`:''}${d.fee?`<small>${t('Fee ','Cargo ')}${money(d.fee)}</small>`:''}${d.refund?`<small>${t('Refund','Reembolso')}</small>`:''}</th>
+        <th scope="row">${fmt(d.date,true)}${d.part?`<small>${t('Installments ','Cuotas ')}${money(d.part)}</small>`:''}${d.fee?`<small>${t('Fee ','Cargo ')}${money(d.fee)}</small>`:''}${d.refund?`<small>${t('Refund ','Reembolso ')}${money(d.refund)}</small>`:''}</th>
         <td>${money(d.low)}</td><td>${money(d.close)}</td><td class="${d.need?'qo-missing':''}">${money(d.need)}</td>
       </tr>`).join('')}</tbody>
     </table>
   </details>`
 }
 
-function result(s,v,undo,expanded){
+function supportingDetails(s,v,expanded){
   const {u:{t}}=s
-  return compare(s,v)+alternatives(s,v,undo)+ledger(s,v,expanded)+
+  return ledger(s,v,expanded)+
     `<details class="qo-paper">
       <summary>${t('Preview a question for the payee','Ver la consulta para quien cobra')}</summary>
       <p>${t('Print only this question and its amounts and dates. Check browser headers for local file paths. Nothing is sent.','Imprime solo la consulta, sus valores y fechas. Verifica si el navegador añade la ruta del archivo en el encabezado. No se envía nada.')}</p>
@@ -212,7 +214,7 @@ function result(s,v,undo,expanded){
 
 function shell(s,draft,bill){
   const {p,u:{t,fmt}}=s
-  const when=p.refund.amount?t('Both columns use the latest refund date, ','Ambas columnas usan la fecha más tardía del reembolso, ')+fmt(p.refund.late,true)+'. ':''
+  const when=p.refund.amount?t('The main comparison uses the latest refund date, ','La comparación principal usa la fecha más tardía del reembolso, ')+fmt(p.refund.late,true)+'. ':''
   return `<div class="qo">
     <p class="qo-context">${s.exampleId?`<b>${t('Fictional example.','Ejemplo ficticio.')}</b> `:''}${when}${t('Bills come before credits each day.','Cada día se pagan las cuentas antes de sumar los ingresos.')}</p>
     <div class="qo-layout">
@@ -223,6 +225,7 @@ function shell(s,draft,bill){
         <div class="offscreen" id="offer-live" role="status" aria-atomic="true"></div>
       </div>
     </div>
+    <div id="offer-extra"></div>
     <div class="qo-note">
       <p>${t('This test replaces one entire bill, even if fixed, and skips the fee-free solver’s limits. Keep the original due date until you have written approval. Verify all fees, restrictions and any missing payments through the last date. No interest or penalties are calculated.','La prueba sustituye un pago completo, aunque sea fijo. No usa los límites del cálculo sin cargo. Mantén el vencimiento original hasta tener aprobación por escrito. Confirma cargos, restricciones y pagos que falten hasta la última fecha. No se calculan intereses ni penalizaciones.')}</p>
       <p>${t('Each bill keeps its own draft and its last quick change. Editing those terms clears that undo. Editing or replacing the plan or reloading clears all drafts. The comparison leaves the plan and its file unchanged.','Cada pago conserva su borrador y el último cambio rápido. Editar las cuotas o el cargo borra esa opción de deshacer. Los borradores se borran al editar o reemplazar el plan o al recargar. La prueba deja intactos el plan y su archivo.')}</p>
@@ -233,6 +236,7 @@ function shell(s,draft,bill){
 export function offers(s,show,printNow){
   const drafts=new Map()
   const previous=new Map()
+  const probes=new Map()
   let current='',value=null
   const t=(a,b)=>s.u.t(a,b)
   const bill=()=>bills(s.p).find(x=>x.id===current)
@@ -277,7 +281,9 @@ export function offers(s,show,printNow){
     dateLabels()
     const panel=byId('offer-output')
     const err=byId('offer-error')
-    const expanded=!!panel.querySelector('.qo-days[open]')
+    const extra=byId('offer-extra')
+    const expanded=!!extra.querySelector('.qo-days[open]')
+    const slipOpen=!!extra.querySelector('.qo-paper[open]')
     const form=byId('offerForm')
     const live=byId('offer-live')
     for(const control of form.querySelectorAll('[aria-invalid]')){
@@ -292,12 +298,17 @@ export function offers(s,show,printNow){
       if(!(e instanceof PlanError))throw e
       const node=control(e.field)
       const msg=hint(s.u,s.p,e,draft(),bill())
+      extra.replaceChildren()
       panel.innerHTML=`<div class="qo-empty">${icon('bill',26)}<p>${safe(msg)}</p></div>`
       live.textContent=announce&&!force?msg:''
       if(force)invalid(node,msg)
       return
     }
-    panel.innerHTML=result(s,value,previous.has(current),expanded)
+    panel.innerHTML=compare(s,value)+alternatives(s,value,previous.has(current))
+    extra.innerHTML=supportingDetails(s,value,expanded)
+    if(slipOpen)extra.querySelector('.qo-paper').open=true
+    if(!probes.has(current))probes.set(current,{})
+    mountRefund(s,value,extra.querySelector('.qo-paper'),probes.get(current))
     live.textContent=announce?panel.querySelector('.qo-headline').textContent+'. '+reserveGap(s.u,value.gap,s.p.reserve)+' '+panel.querySelector('.qo-caption').textContent:''
     if(force)jump(byId('qo-heading'))
   }
@@ -334,6 +345,7 @@ export function offers(s,show,printNow){
   }
   function clear(){
     drafts.clear()
+    probes.clear()
     current=''
     value=null
     previous.clear()
@@ -370,6 +382,7 @@ export function offers(s,show,printNow){
     }
     previous.delete(current)
     if(name==='offer-clear'||name==='offer-demo'){
+      probes.delete(current)
       drafts.set(current,name==='offer-demo'?sampleOffer():cleanOffer(current))
       return draw('offer-cash0')
     }

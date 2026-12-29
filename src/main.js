@@ -11,7 +11,7 @@ import {chartFoot,dayBubble,graph} from './chart.js'
 import {filed,scrollToTop} from './save.js'
 import {planForm,entryForm,refundForm,precisionHint,submitted,without,FieldError,today} from './forms.js'
 import {tableText,requestText} from './reports.js'
-import {attempt,replyData,tryPreset} from './reply.js'
+import {attempt,replyData,tryPreset,counteroffers} from './reply.js'
 import {solutionPanel,dayPanel,dayViews,replyPanel,replyResult,letterPanel} from './answers.js'
 import {files,about,method,costs,exampleList} from './lesson.js'
 import {printView} from './print.js'
@@ -29,25 +29,26 @@ const s={
   previous:null,quote:snapshot,quoteStatus:'',choice:0,preview:null
 }
 const offer=offers(s,show,printNow)
+const replies=counteroffers()
 function stateCopy(){
   const {p,exampleId,campusQuote,dirty}=s
   return {p,exampleId,campusQuote,dirty,arrival:s.f.arrival}
 }
-function compute(arrival){
+function compute(arrival,selected){
   const {p}=s
   s.u=ui(s.lang,p.currency)
   s.late=forecast(p)
   s.curve=arrivalCurve(p)
   s.f=arrival&&arrival!==p.refund.late?forecast(p,arrival):s.late
   s.solution=solve(s.late)
-  choose(0)
+  choose(replies.locate(s.solution.choices,selected))
 }
 function choose(i) {
   s.choice=i
   const request=s.solution.choices[i]
   s.detail=request?describe(s.late,request):null
   s.preview=null
-  replyDraft=null
+  replyDraft=replies.read(request,s.lang,s.p.currency)
 }
 const t=(a,b)=>s.u.t(a,b)
 const action=id=>q('[data-do="'+id+'"]',get('app'))
@@ -191,10 +192,12 @@ function replacePlan(next,undoable=true,target='main'){
   const prior=stateCopy()
   if(panel.open)dismiss(true)
   s.previous=undoable?prior:null
-  s.p=check(next.p)
-  offer.clear()
   s.exampleId=next.exampleId||null
   s.campusQuote=s.exampleId==='campus'?next.campusQuote:null
+  // Rebuild only verified classroom examples. A user's labels are their own.
+  s.p=s.exampleId?example(s.exampleId,s.lang,s.campusQuote):check(next.p)
+  offer.clear()
+  replies.clear()
   s.dirty=!!next.dirty
   compute(next.arrival)
   mount()
@@ -226,7 +229,7 @@ function setLanguage(lang){
   const url=new URL(location.href)
   url.searchParams.set('lang',lang)
   try{history.replaceState(null,'',url)}catch{}
-  compute(saved)
+  compute(saved,s.solution.choices[s.choice])
   mount()
   focus(lang)
 }
@@ -289,7 +292,6 @@ function formSubmit(e){
   }
 }
 function showSolution(preserve=false) {
-  if(!preserve)choose(0)
   const title=s.solution.reason==='clear'?t('Date check','Comprobar fechas'):!s.solution.best?t('Why a split falls short','Por qué no alcanza'):
     s.detail.slots.length===1?t('One payment to discuss','Un pago para consultar'):t('Two payments to discuss','Dos pagos para consultar')
   show('split',title,solutionPanel(s),'normal',preserve&&s.solution.choices.length>1?'choice':'heading')
@@ -308,6 +310,7 @@ function setDayScope(checked) {
 function preview(){
   if(modal!=='reply')return
   replyDraft=Object.fromEntries(new FormData(get('replyForm')))
+  replies.remember(s.solution.choices[s.choice],replyDraft,s.lang)
   const input=get('replyForm')
   input.querySelectorAll('[aria-invalid]').forEach(v=>v.removeAttribute('aria-invalid'))
   try{s.preview=attempt(s.late,s.solution.choices[s.choice],replyDraft)}
@@ -558,3 +561,24 @@ window.addEventListener('beforeunload',e=>{
 })
 compute()
 mount()
+
+// The classroom link can only open the built-in example. It cannot
+// import amounts, prefill personal fields or request a remote estimate.
+if(new URL(location.href).searchParams.get('exercise')==='offer'){
+  focus('offer')
+  offer.action('offer')
+  const demo=q('.rx')
+  if(demo){
+    demo.open=true
+    const label=q('summary',demo)
+    label.focus({preventScroll:true})
+    const align=()=>{
+      if(demo.isConnected&&document.activeElement===label&&demo.open){
+        const pane=get('scroll')
+        pane.scrollTop+=demo.getBoundingClientRect().top-pane.getBoundingClientRect().top
+      }
+    }
+    align()
+    document.fonts?.ready.then(align)
+  }
+}

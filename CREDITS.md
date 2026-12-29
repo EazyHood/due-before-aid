@@ -10,7 +10,7 @@ OpenAI Codex agents were used extensively for research, design, implementation, 
 
 The original software and its documentation are provided under [MIT](LICENSE). Third-party fonts and services retain their own licenses or terms. The presentation soundtrack is separate from the software distribution.
 
-The local 1.1.0 edition adds the separate installment and fee comparison, the day breakdown, the questions for the payee and additional synthetic calendar checks, with the same Codex assistance. The original demonstration video predates these changes.
+Version 1.2.0 adds the installment comparison, the fee and refund tests, the classroom extension and the printable question for the payee, with the same Codex assistance. The original demonstration covers the main calendar, fee-free requests and GradBuddy practice case. The new examples use fictional amounts and dates.
 
 ## Data and context
 

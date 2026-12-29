@@ -143,7 +143,7 @@ export function proof(u,d,interactive=true) {
   const {t}=u
   return `<section class="proof">
     <h3>${t('Why these exact terms?','¿Por qué estas condiciones?')}</h3>
-    <p>${t('Change just one detail. Keep the other payments the same.','Cambia un solo detalle. Mantén los demás pagos iguales.')}</p>
+    <p>${interactive?t('Each test changes one detail of the proposal and replaces its counteroffer.','Cada prueba cambia un detalle de la propuesta y reemplaza su contraoferta.'):t('Change just one detail. Keep the other payments the same.','Cambia un solo detalle. Mantén los demás pagos iguales.')}</p>
     ${d.slots.map((slot,i)=>{
       const line=k=>interactive?`<button data-do="test-${k}-${i}" type="button"><span>${safe(evidenceLine(u,slot,d.tests[i],k))}</span>${icon('right',17)}</button>`:`<p>${safe(evidenceLine(u,slot,d.tests[i],k))}</p>`
       return (d.slots.length>1?`<h4>${shortName(slot.row.name)}</h4>`:'')+line('less')+line('sooner')
@@ -193,7 +193,7 @@ export function replyPanel(s,initial) {
   return `${act('splitBack',t('Back to proposal','Volver a la propuesta'),'text','back')}
     ${lateInfo(s)}
     <p>${t('Try their answer under your existing limits. Enter 0 if they decline. This assumes no added fees.','Prueba una respuesta dentro de tus límites. Escribe 0 si dicen que no. Se supone que no habrá costos adicionales.')}</p>
-    <p class="tinyhelp">${t('Shortcuts start from the proposal for that bill. They leave other entries alone.','Los atajos parten de la propuesta de ese pago. No modifican los demás.')}</p>
+    <p class="tinyhelp">${t('Shortcuts start from the proposal for that bill. They leave other entries alone. Each proposal keeps a draft until you change the plan or reload.','Los atajos parten de la propuesta de ese pago. No modifican los demás. Cada propuesta conserva un borrador hasta que cambies el plan o recargues la página.')}</p>
     <form id="replyForm" autocomplete="off" novalidate>
       ${detail.slots.map(({row},i)=>{
         const cap=row.amount-row.minimum
